@@ -26,7 +26,6 @@ public class AccountDetails implements UserDetails {
     private final String password;
     private final List<GrantedAuthority> authorities;
 
-    private final boolean verified;
     private final boolean banned;
 
     public AccountDetails(Account account) {
@@ -37,7 +36,6 @@ public class AccountDetails implements UserDetails {
         this.authorities = Stream.of(account.getRoles().split(","))
                 .map(SimpleGrantedAuthority::new)
                 .collect(Collectors.toList());
-        this.verified = account.isVerified();
         this.banned = account.isBanned();
     }
 
@@ -59,10 +57,5 @@ public class AccountDetails implements UserDetails {
     @Override
     public boolean isAccountNonLocked() {
         return !banned;
-    }
-
-    @Override
-    public boolean isEnabled() {
-        return verified;
     }
 }

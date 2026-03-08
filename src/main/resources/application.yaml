@@ -3,7 +3,7 @@ spring:
     name: web_example
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/test_web_app2
+    url: jdbc:postgresql://localhost:5434/test_web_app2
     username: admin
     password: secretpassword123
 

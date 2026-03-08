@@ -8,7 +8,7 @@ import lombok.Setter;
 
 
 @Entity
-@Table(name = "accounts ")
+@Table(name = "accounts")
 @Getter
 @Setter
 @AllArgsConstructor
