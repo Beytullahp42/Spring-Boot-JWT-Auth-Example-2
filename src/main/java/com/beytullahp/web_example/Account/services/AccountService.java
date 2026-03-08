@@ -10,8 +10,6 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.util.Optional;
-
 @Service
 public class AccountService implements UserDetailsService {
 
@@ -30,13 +28,10 @@ public class AccountService implements UserDetailsService {
         Account account = repository.findByIdentifier(identifier)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with identifier: " + identifier));
 
-
         return new AccountDetails(account);
     }
 
-    // Add any additional methods for registering or managing users
     public String addUser(Account account) {
-        // Encrypt password before saving
         account.setPassword(encoder.encode(account.getPassword()));
         repository.save(account);
         return "User added successfully!";

@@ -16,16 +16,12 @@ import java.util.stream.Stream;
 public class AccountDetails implements UserDetails {
 
     private final String username;
-
     @Getter
     private final String email;
     @Getter
-
     private final String phone;
-
     private final String password;
     private final List<GrantedAuthority> authorities;
-
     private final boolean banned;
 
     public AccountDetails(Account account) {
