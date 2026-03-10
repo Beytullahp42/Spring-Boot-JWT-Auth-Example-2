@@ -19,13 +19,13 @@ public class JwtService {
     @org.springframework.beans.factory.annotation.Value("${jwt.secret}")
     private String SECRET;
 
-    public String generateToken(String email) { // Use email as username
+    public String generateToken(String username) {
         Map<String, Object> claims = new HashMap<>();
-        return createToken(claims, email);
+        return createToken(claims, username);
     }
 
-    private String createToken(Map<String, Object> claims, String email) {
-        return Jwts.builder().claims(claims).subject(email).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 30)).signWith(getSignKey()).compact();
+    private String createToken(Map<String, Object> claims, String username) {
+        return Jwts.builder().claims(claims).subject(username).issuedAt(new Date()).expiration(new Date(System.currentTimeMillis() + 1000 * 60 * 30)).signWith(getSignKey()).compact();
     }
 
     private SecretKey getSignKey() {
