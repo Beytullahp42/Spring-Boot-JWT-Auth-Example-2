@@ -1,7 +1,7 @@
-package com.beytullahp.web_example.Account.services;
+package com.beytullahp.web_example.account.service;
 
-import com.beytullahp.web_example.Account.entity.Account;
-import com.beytullahp.web_example.Account.repositories.AccountRepository;
+import com.beytullahp.web_example.account.entity.Account;
+import com.beytullahp.web_example.account.repository.AccountRepository;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -31,9 +31,8 @@ public class AccountService implements UserDetailsService {
         return new AccountDetails(account);
     }
 
-    public String addUser(Account account) {
+    public void addUser(Account account) {
         account.setPassword(encoder.encode(account.getPassword()));
         repository.save(account);
-        return "User added successfully!";
     }
 }

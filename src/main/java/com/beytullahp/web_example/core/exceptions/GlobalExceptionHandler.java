@@ -1,5 +1,6 @@
-package com.beytullahp.web_example.Core.exceptions;
+package com.beytullahp.web_example.core.exceptions;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
@@ -30,13 +31,28 @@ public class GlobalExceptionHandler {
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public String handleHttpMessageNotReadable() {
-        return "Invalid request body";
+    public Map<String, String> handleHttpMessageNotReadable() {
+        return Map.of("error", "Invalid request body");
+    }
+
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ExceptionHandler(FieldAlreadyInUseException.class)
+    public Map<String, String> handleResourceExists(FieldAlreadyInUseException ex) {
+        return Map.of("field", ex.getField(), "error", ex.getMessage());
+    }
+
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public Map<String, String> handleDatabaseConflicts() {
+
+        return Map.of("error", "Registration Failed", "message", "Database constraint violation");
     }
 
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     @ExceptionHandler(Exception.class)
-    public String handleAnythingElse(Exception e){
-        return e.getMessage();
+    public Map<String, String> handleAnythingElse(Exception e) {
+        return Map.of("error", "Internal Server Error");
+        // return Map.of("error", e.getMessage());
     }
+
 }

@@ -1,4 +1,4 @@
-package com.beytullahp.web_example.Auth.services;
+package com.beytullahp.web_example.auth.service;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;

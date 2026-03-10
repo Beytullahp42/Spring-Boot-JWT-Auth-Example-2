@@ -1,5 +1,7 @@
-package com.beytullahp.web_example.Auth.dto;
+package com.beytullahp.web_example.auth.dto;
 
+import com.beytullahp.web_example.core.validation.Phone;
+import com.beytullahp.web_example.core.validation.Username;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -15,7 +17,7 @@ import lombok.Setter;
 public class RegisterRequest {
 
     @NotBlank(message = "Username is required")
-    @Size(min = 3, max = 50, message = "Username must be between 3 and 50 characters")
+    @Username
     private String username;
 
     @NotBlank(message = "Email is required")
@@ -27,5 +29,6 @@ public class RegisterRequest {
     private String password;
 
     @NotBlank(message = "Phone is required")
+    @Phone(message = "Should be a valid phone number")
     private String phone;
 }

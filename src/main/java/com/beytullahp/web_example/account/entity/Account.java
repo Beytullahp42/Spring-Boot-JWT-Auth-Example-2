@@ -1,4 +1,4 @@
-package com.beytullahp.web_example.Account.entity;
+package com.beytullahp.web_example.account.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

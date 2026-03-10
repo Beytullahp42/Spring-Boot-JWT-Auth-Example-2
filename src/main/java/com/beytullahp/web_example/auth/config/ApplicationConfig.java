@@ -1,4 +1,4 @@
-package com.beytullahp.web_example.Auth.config;
+package com.beytullahp.web_example.auth.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

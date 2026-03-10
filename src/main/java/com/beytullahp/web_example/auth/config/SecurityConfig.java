@@ -1,6 +1,6 @@
-package com.beytullahp.web_example.Auth.config;
+package com.beytullahp.web_example.auth.config;
 
-import com.beytullahp.web_example.Auth.filter.JwtAuthFilter;
+import com.beytullahp.web_example.auth.filter.JwtAuthFilter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

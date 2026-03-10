@@ -1,7 +1,7 @@
-package com.beytullahp.web_example.Account.services;
+package com.beytullahp.web_example.account.service;
 
 
-import com.beytullahp.web_example.Account.entity.Account;
+import com.beytullahp.web_example.account.entity.Account;
 import lombok.Getter;
 import org.jspecify.annotations.NonNull;
 import org.springframework.security.core.GrantedAuthority;

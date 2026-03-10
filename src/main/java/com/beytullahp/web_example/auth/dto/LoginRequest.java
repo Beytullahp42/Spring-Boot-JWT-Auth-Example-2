@@ -1,4 +1,4 @@
-package com.beytullahp.web_example.Auth.dto;
+package com.beytullahp.web_example.auth.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
